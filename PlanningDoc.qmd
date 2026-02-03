@@ -8,6 +8,78 @@ format: pdf
 The idea with these documents is to make a set of helper functions that allow 
 
 ```{r}
+library(tidyverse)
+library(knitr)
+```
+
+## 1 independence of residuals code
+```{r}
+resids <- resid(fit)
+acf(resids, las=1)
+
+lawstat::runs.test(residuals(fit,type = "pearson"))
+```
+
+## 2 collinearity test
+
+```{r}
+car::vif() # this accounts for continuous and factor variables when specified correctly
+```
+
+## 3 linearity on link scale
+
+```{r}
+# code from lecture slides for linear and quadratic plot of pearson residuals
+
+# Tukey test for non-linearity (significant p-value indicates non-linearity)
+```
+
+## 4 mean-variance relationship
+
+```{r}
+# plot of mean-variance will be the same for all models, uses residuals
+
+# use model object to pull family = "", function will output that argument along with documentation about what the relationship should look like for that family
+```
+
+
+# Test model
+
+```{r}
+#remotes::install_git("https://github.com/chrissuthy/statsecol.git")
+library(statsecol)
+data(horn)
+# ?horn # see details of the data
+```
+
+
+```{r}
+fit <- glm(Nhat ~ Impact*(XPos + YPos) + Depth + offset(log(Area)), data = horn, family="poisson")
+```
+
+## 1
+
+```{r}
 
 ```
+
+## 2
+
+```{r}
+col <- as.data.frame(car::vif(fit, type = "terms"))
+
+col <- col |>
+  rownames_to_column("term") |>
+  rename(VIF = 2)
+
+kable(col, digits = 2)
+```
+
+
+
+
+
+
+
+
 
