@@ -1,0 +1,13 @@
+---
+title: "PlanningDoc"
+format: pdf
+---
+
+# The Goal
+
+The idea with these documents is to make a set of helper functions that allow 
+
+```{r}
+
+```
+
