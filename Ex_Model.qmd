@@ -1,0 +1,28 @@
+---
+title: "Ex_Model"
+format: html
+---
+
+# Packages
+
+```{r}
+library(tidyverse)
+```
+
+# Data
+
+```{r}
+data(iris)
+iris <- iris
+# view(iris)
+
+library(AER)
+data("ShipAccidents")
+
+ships <- ShipAccidents
+```
+
+```{r}
+ships 
+```
+
