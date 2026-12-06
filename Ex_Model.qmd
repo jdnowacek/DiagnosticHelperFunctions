@@ -23,6 +23,32 @@ ships <- ShipAccidents
 ```
 
 ```{r}
-ships 
+ships_m1 <- glm(incidents ~ service, 
+                family = "poisson", 
+                data = ships)
 ```
+
+```{r}
+summary(ships_m1)
+```
+
+```{r}
+check_linearity_link(ships_m1, predictors = c("service"))
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
